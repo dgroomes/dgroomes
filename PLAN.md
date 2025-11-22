@@ -74,17 +74,18 @@ Create a Bun-based TypeScript project with the following structure:
 ```
 /
 ├── src/
-│   ├── jsx-to-markdown.tsx    (copied from reference)
+│   ├── jsx-to-markdown.tsx    (extended from reference)
 │   ├── generate-readme.tsx    (new main file)
 │   ├── components.tsx          (new React-style components)
 │   └── types.ts               (TypeScript types for GitHub data)
 ├── package.json
 ├── tsconfig.json
-├── README.template.md         (keep existing)
 ├── repos.json                 (keep existing)
 ├── gists.json                 (keep existing)
 └── do.nu                      (update to call new script)
 ```
+
+**Note:** We'll generate the full README.md directly from JSX, not use README.template.md anymore.
 
 ### 2. Extend JSX-to-Markdown Support
 
@@ -94,20 +95,23 @@ The reference implementation needs extensions to support:
 - `<a href="...">text</a>` - Links (maps to mdast `link` node)
 - `<code>text</code>` - Inline code (maps to mdast `inlineCode` node)
 - `<blockquote>` - Blockquotes (maps to mdast `blockquote` node)
-- `<table>`, `<tr>`, `<td>` - HTML tables (special case: pass through as raw HTML)
+- `<table>` - Markdown tables using mdast-util-gfm-table
 
-**HTML-in-Markdown Strategy:**
+**Pure Markdown Strategy:**
 
-For the HTML table, we have two options:
-1. **Raw HTML nodes**: Use mdast `html` node type to embed raw HTML strings
-2. **Table extension**: Use mdast-util-gfm-table for proper table support
-
-**Recommendation**: Use raw HTML nodes (option 1) because:
-- The current template already uses HTML tables
-- Simpler implementation
-- No additional dependencies needed
+Since we're dropping HTML tables, we'll use GitHub Flavored Markdown (GFM) tables:
+- Add `mdast-util-gfm-table` as a dependency
+- Create a proper table component that generates mdast table nodes
+- This gives us proper escaping and formatting automatically
 
 ### 3. Component Design
+
+**Note:** All components are in a single file with the JSX pragma:
+```tsx
+/** @jsx md */
+import { md, Fragment } from './jsx-to-markdown';
+import type { Repo, Gist } from './types';
+```
 
 **`ReposTable` Component:**
 ```tsx
@@ -119,19 +123,25 @@ function ReposTable({ repos }: { repos: Repo[] }) {
   const rows = chunk(filteredRepos, 5);
 
   return (
-    <html-table>
-      {rows.map(row => (
-        <html-tr>
-          {row.map(repo => (
-            <html-td>
-              <a href={repo.html_url}>
-                {repo.name.replace(/-playground$/, '')}
-              </a>
-            </html-td>
-          ))}
-        </html-tr>
-      ))}
-    </html-table>
+    <table>
+      <tbody>
+        {rows.map((row, i) => (
+          <tr key={i}>
+            {row.map(repo => (
+              <td key={repo.name}>
+                <a href={repo.html_url}>
+                  {repo.name.replace(/-playground$/, '')}
+                </a>
+              </td>
+            ))}
+            {/* Fill empty cells if row is incomplete */}
+            {Array(5 - row.length).fill(null).map((_, j) => (
+              <td key={`empty-${j}`}></td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 ```
@@ -187,24 +197,50 @@ function GistsList({ gists }: { gists: Gist[] }) {
 ```tsx
 /** @jsx md */
 import { readFileSync, writeFileSync } from 'fs';
-import { md, renderToMarkdown } from './jsx-to-markdown';
+import { md, Fragment, renderToMarkdown } from './jsx-to-markdown';
 import { ReposTable, ReposList, GistsList } from './components';
 import type { Repo, Gist } from './types';
 
-const repos: Repo[] = JSON.parse(readFileSync('./repos.json', 'utf-8'));
-const gists: Gist[] = JSON.parse(readFileSync('./gists.json', 'utf-8'));
-const template = readFileSync('./README.template.md', 'utf-8');
+function README() {
+  const repos: Repo[] = JSON.parse(readFileSync('./repos.json', 'utf-8'));
+  const gists: Gist[] = JSON.parse(readFileSync('./gists.json', 'utf-8'));
 
-const reposTable = renderToMarkdown(<ReposTable repos={repos} />);
-const reposList = renderToMarkdown(<ReposList repos={repos} />);
-const gistsList = renderToMarkdown(<GistsList gists={gists} />);
+  return (
+    <document>
+      <h1>Hello! 👋</h1>
 
-const output = template
-  .replace('%REPOS_TABLE%', reposTable)
-  .replace('%REPOS_LIST%', reposList)
-  .replace('%GISTS%', gistsList);
+      <p>
+        This is my <a href="https://docs.github.com/en/free-pro-team@latest/github/setting-up-and-managing-your-github-profile/managing-your-profile-readme">
+          GitHub "profile README"
+        </a>.
+        It is generated from TypeScript and JSX. For details, see the{' '}
+        <a href="https://github.com/dgroomes/dgroomes/blob/main/README-2.md">project notes</a>.
+      </p>
 
-writeFileSync('./README.md', output);
+      <h2>My Repositories</h2>
+
+      <p>
+        Below is my personal fleet of <a href="https://github.com/dgroomes?tab=repositories">repositories</a>.
+        It excludes <em>archived</em> repos.
+      </p>
+
+      <ReposTable repos={repos} />
+
+      <ReposList repos={repos} />
+
+      <h2>My Gists</h2>
+
+      <p>
+        Below is a list of <a href="https://gist.github.com/dgroomes">my gists</a>.
+      </p>
+
+      <GistsList gists={gists} />
+    </document>
+  );
+}
+
+const markdown = renderToMarkdown(README());
+writeFileSync('./README.md', markdown);
 
 console.log('README.md was generated.');
 ```
@@ -241,46 +277,79 @@ export interface Gist {
 Extend the `md()` function in `jsx-to-markdown.tsx`:
 
 ```typescript
+import type { Root, Content, PhrasingContent, Table, TableRow, TableCell } from 'mdast';
+import { toMarkdown } from 'mdast-util-to-markdown';
+import { gfmTableToMarkdown } from 'mdast-util-gfm-table';
+
 // Add to the md() function:
-if (type === 'a') return { type: 'link', url: props?.href || '', children: kids };
-if (type === 'code') return { type: 'inlineCode', value: kids.map(k => k.value || '').join('') };
-if (type === 'blockquote') return { type: 'blockquote', children: kids };
+if (type === 'a') {
+  return { type: 'link', url: props?.href || '', children: kids };
+}
 
-// For HTML passthrough (tables):
-if (type === 'html-table') {
-  // Construct raw HTML string from children
-  const tableContent = kids.map(renderHtmlNode).join('\n');
-  return { type: 'html', value: `<table>\n${tableContent}\n</table>` };
+if (type === 'code') {
+  // Extract text content from children for inline code
+  const extractText = (children: any[]): string => {
+    return children.map(child => {
+      if (typeof child === 'string') return child;
+      if (child?.value) return child.value;
+      if (child?.children) return extractText(child.children);
+      return '';
+    }).join('');
+  };
+  return { type: 'inlineCode', value: extractText(kids) };
 }
-if (type === 'html-tr') {
-  return { tag: 'tr', children: kids }; // marker for table row
-}
-if (type === 'html-td') {
-  return { tag: 'td', children: kids }; // marker for table cell
-}
-```
 
-Add helper function:
-```typescript
-function renderHtmlNode(node: any): string {
-  if (node.tag === 'tr') {
-    const cells = node.children.map(renderHtmlNode).join('\n');
-    return `<tr>\n${cells}</tr>`;
+if (type === 'em') {
+  return { type: 'emphasis', children: kids };
+}
+
+if (type === 'blockquote') {
+  return { type: 'blockquote', children: kids };
+}
+
+// GFM Table support
+if (type === 'table') {
+  return { type: 'table', children: kids };
+}
+
+if (type === 'thead') {
+  // For simple tables without thead, we'll handle this in tbody
+  return kids;
+}
+
+if (type === 'tbody') {
+  return kids;
+}
+
+if (type === 'tr') {
+  return { type: 'tableRow', children: kids };
+}
+
+if (type === 'td' || type === 'th') {
+  return { type: 'tableCell', children: kids };
+}
+
+// Update renderToMarkdown to use GFM table extension:
+export function renderToMarkdown(element: any): string {
+  if (element?.type === 'root') {
+    return toMarkdown(element as Root, {
+      extensions: [gfmTableToMarkdown()]
+    });
   }
-  if (node.tag === 'td') {
-    // Extract text and links from children
-    const content = extractTextContent(node.children);
-    return `<td>${content}</td>`;
-  }
-  return '';
-}
 
-function extractTextContent(nodes: any[]): string {
-  return nodes.map(n => {
-    if (n.type === 'text') return n.value;
-    if (n.type === 'link') return `<a href='${n.url}'>${extractTextContent(n.children)}</a>`;
-    return '';
-  }).join('');
+  if (element?.type) {
+    return toMarkdown({ type: 'root', children: [element] } as Root, {
+      extensions: [gfmTableToMarkdown()]
+    });
+  }
+
+  if (Array.isArray(element)) {
+    return toMarkdown({ type: 'root', children: element.filter(e => e?.type) } as Root, {
+      extensions: [gfmTableToMarkdown()]
+    });
+  }
+
+  return String(element || '');
 }
 ```
 
@@ -296,7 +365,8 @@ function extractTextContent(nodes: any[]): string {
     "generate": "bun run src/generate-readme.tsx"
   },
   "dependencies": {
-    "mdast-util-to-markdown": "2.1.2"
+    "mdast-util-to-markdown": "2.1.2",
+    "mdast-util-gfm-table": "2.0.0"
   },
   "devDependencies": {
     "@types/mdast": "4.0.4",
@@ -336,26 +406,20 @@ export function chunk<T>(array: T[], size: number): T[][] {
 
 ## Implementation Challenges
 
-### Challenge 1: HTML Tables in Markdown
+### Challenge 1: GFM Tables in JSX
 
-The current implementation uses HTML `<table>` syntax directly in the Markdown output. This is a special case because:
-- Markdown doesn't have native table syntax (except GFM)
-- The template expects raw HTML table elements
-- We need to construct HTML strings from JSX
+We're using GFM (GitHub Flavored Markdown) tables instead of HTML tables. The mdast-util-gfm-table extension handles the rendering.
 
-**Solution**: Create special `html-*` pseudo-elements that render to raw HTML strings in the mdast tree.
+**Solution**: Use standard JSX table elements (`<table>`, `<tr>`, `<td>`) which get mapped to mdast table nodes. The GFM table extension handles proper escaping and formatting.
 
 ### Challenge 2: Nested Lists with Blockquotes
 
-The current format is:
-```markdown
-* [repo-name](url)
-  * > description
-```
+The current Nushell format creates a specific indented structure. With proper mdast, we'll get a slightly different but semantically correct output.
 
-This is a list item containing another list with a blockquote. Need to ensure proper mdast structure.
+**Original format**: `* [name](url)\n  * > description`
+**New format**: Properly nested list with blockquote
 
-**Solution**: Use nested JSX structure:
+**Solution**: Use proper JSX nesting that produces valid mdast:
 ```tsx
 <li>
   <a href={url}>{name}</a>
@@ -369,16 +433,16 @@ This is a list item containing another list with a blockquote. Need to ensure pr
 
 ### Challenge 3: Inline Code in Links
 
-For gists, the format is: `` [`filename`](url) ``
+For gists, we need links that contain inline code: `` [`filename`](url) ``
 
-This is a link containing inline code.
-
-**Solution**: Support `<code>` as a child of `<a>`:
+**Solution**: The mdast structure properly handles inline code as children of links:
 ```tsx
 <a href={gist.html_url}>
   <code>{file.filename}</code>
 </a>
 ```
+
+The key is that `<code>` gets converted to an `inlineCode` node that can be a child of the `link` node.
 
 ## Implementation Steps
 
@@ -407,21 +471,23 @@ This is a link containing inline code.
 ## Migration Notes
 
 **Keep:**
-- `README.template.md` - No changes needed
 - `repos.json` and `gists.json` - Data format stays the same
 - `refresh-github-data.py` - Python script unchanged
 - `do.nu` setup, refresh-repos, refresh-gists functions
 
 **Replace:**
+- `README.template.md` → JSX component (full document generation)
 - Nushell formatting functions → JSX components
-- String manipulation → JSX templating
+- String manipulation → JSX templating with mdast
 - Manual escaping → Automatic via mdast
+- HTML tables → GFM Markdown tables
 
 **New:**
 - TypeScript type safety
 - Component-based architecture
-- Reusable utilities
-- Better maintainability
+- JSX as the templating language
+- mdast for proper Markdown generation
+- No string concatenation or manual escaping
 
 ## Future Enhancements
 
