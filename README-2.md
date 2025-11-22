@@ -11,7 +11,7 @@ data. These scripts are general-purpose enough to copy and use for yourself.
 
 Follow these instructions to download the data for your GitHub repositories and gists, and then generate a `README.md`.
 
-1. Pre-requisites: Python 3 and Nushell
+1. Pre-requisites: Python 3, Nushell and Bun 1.3.3
     * Also, I'm using macOS to execute these scripts.
 2. Activate the `do.nu` script:
     * ```nushell
@@ -70,6 +70,9 @@ General clean-ups, TODOs and things I wish to implement for this project:
 * [x] DONE Rewrite `lib.jq` in nu
     * SKIP (I'm going to go the JSX route because I figured that out) Clean it up 
 * [ ] IN PROGRESS Rewrite into JSX.
+    - DONE First cut (Sonnet/Opus)
+    - Clean up. Explain what/why.
+- [ ] All TypeScript. Just for show. The generate script can be monolithic and also prompt for API key and fetch the repos/gists data. 
 
 
 ## Reference
