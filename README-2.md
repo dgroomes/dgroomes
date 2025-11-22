@@ -67,10 +67,9 @@ General clean-ups, TODOs and things I wish to implement for this project:
 * [x] DONE Nushell. This is my shell now I don't want to bother with POSIX-like instructions like ` export GITHUB_PAT=your_token_here`
   which isn't valid nu syntax. No need to rewrite the core scripts but I need an entrypoint (`do.nu`). Although I want to rewrite it.
 * [x] DONE Rewrite `generate-readme.sh` in nu
-* [ ] IN PROGRESS Rewrite `lib.jq` in nu
-    * Clean it up 
-* [ ] Consider rewrite into JSX. We should be able to get super simple static site generation with React thanks to server
-  components (somewhat of a misnomer). I just want to see and learn how to do it.
+* [x] DONE Rewrite `lib.jq` in nu
+    * SKIP (I'm going to go the JSX route because I figured that out) Clean it up 
+* [ ] IN PROGRESS Rewrite into JSX.
 
 
 ## Reference
