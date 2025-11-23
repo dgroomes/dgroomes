@@ -70,7 +70,7 @@ General clean-ups, TODOs and things I wish to implement for this project:
 * [x] DONE Rewrite `lib.jq` in nu
     * DONE Clean it up
 * [x] DONE Can I use the `to xml` command?
-* [ ] Can we use `to md`?
+* [x] DONE (Answer: no, `to md` is mostly useful for generating tables. It would be neat if it supported more, but right now no. See <https://github.com/nushell/nushell/issues/13814>) Can we use `to md` instead of string concatenation for some of the markdown generation?
 * [ ] SKIP (I tried it; insanely verbose; although interesting) Consider rewrite into JSX. We should be able to get super simple static site generation with React thanks to server
   components (somewhat of a misnomer). I just want to see and learn how to do it.
 
