@@ -350,7 +350,7 @@ Below is my personal fleet of [repositories](https://github.com/dgroomes?tab=rep
 
 Below is a list of [my gists](https://gist.github.com/dgroomes).
 
-* [`splitting-out-a-git-repo-from-a-git-repo.md`](https://gist.github.com/dgroomes/d174cc33ea7786736e2b62afdfb602ab)
-* [`build-openjdk-on-macos.md`](https://gist.github.com/dgroomes/3af073b71c2c34581a155af9daa86564)
-* [`upgrade-gradle-wrapper.md`](https://gist.github.com/dgroomes/3bfe7f24670e74ee814a7f8e3956cce6)
-* [`download-maven-dependencies-using-gradle.md`](https://gist.github.com/dgroomes/94f1032ec330ef7f1d9eaf6fa9dff597)
+* [Splitting out a Git repo from a Git repo](https://gist.github.com/dgroomes/d174cc33ea7786736e2b62afdfb602ab)
+* [Build OpenJDK from source on macOS](https://gist.github.com/dgroomes/3af073b71c2c34581a155af9daa86564)
+* [Upgrade Gradle Wrapper](https://gist.github.com/dgroomes/3bfe7f24670e74ee814a7f8e3956cce6)
+* [Download Maven dependencies using Gradle](https://gist.github.com/dgroomes/94f1032ec330ef7f1d9eaf6fa9dff597)

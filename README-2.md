@@ -68,8 +68,9 @@ General clean-ups, TODOs and things I wish to implement for this project:
   which isn't valid nu syntax. No need to rewrite the core scripts but I need an entrypoint (`do.nu`). Although I want to rewrite it.
 * [x] DONE Rewrite `generate-readme.sh` in nu
 * [ ] IN PROGRESS Rewrite `lib.jq` in nu
-    * Clean it up 
-* [ ] Consider rewrite into JSX. We should be able to get super simple static site generation with React thanks to server
+    * DONE Clean it up
+    * Can I use the `to xml` command?
+* [ ] SKIP (I tried it; insanely verbose; although interesting) Consider rewrite into JSX. We should be able to get super simple static site generation with React thanks to server
   components (somewhat of a misnomer). I just want to see and learn how to do it.
 
 

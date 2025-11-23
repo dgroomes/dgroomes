@@ -17,7 +17,7 @@ export def refresh-gists [] {
 # Generate a GitHub "profile README" with a listing of all public repos and gists sorted alphabetically
 # ascending.
 #
-# Requires a copy of the repo data and gists data. See the notes in 'lib.jq' for the relevant GitHub API documentation.
+# Requires a copy of the repo data and gists data.
 #
 export def generate-readme [] {
     cd $DIR
@@ -46,21 +46,6 @@ def format_md_link [desc: string, url: string]: nothing -> string {
     $"[($desc)]\(($url))"
 }
 
-# Get the first field in an object (returns the key name)
-def first_field []: record -> string {
-    $in | columns | first
-}
-
-# Split a list into chunks of a given size
-def chunk [size: int]: list -> list {
-    let items = $in
-    if ($items | is-empty) {
-        []
-    } else {
-        $items | enumerate | group-by {|item| $item.index // $size } | values | each {|group| $group | get item }
-    }
-}
-
 # Format a Markdown listing of GitHub repos (sorted alphabetically, excludes archived and forked repos)
 def format_md_repo_listing_list []: list -> string {
     $in
@@ -76,26 +61,21 @@ def format_md_repo_listing_list []: list -> string {
 
 # Generate an HTML table listing of GitHub repos (5 columns per row)
 def format_html_repo_listing_table []: list -> string {
-    $in
-    | where archived == false
-    | where fork == false
+    where $it.archived == false and $it.fork == false
     | sort-by name
-    | each {|repo|
-        let short_name = ($repo.name | str replace --all '-playground' '')
+    | each { |repo|
+        let short_name = $repo.name | str replace --all '-playground' ''
         $"<td><a href='($repo.html_url)'>($short_name)</a></td>"
       }
-    | chunk 5
-    | each {|row| $"<tr>\n($row | str join "\n")</tr>" }
+    | chunks 5
+    | each {|cells| $"<tr>\n($cells | str join "\n")</tr>" }
     | str join "\n"
 }
 
 # Format a Markdown listing of GitHub gists
 def format_md_gist_listing []: list -> string {
-    $in
-    | each {|gist|
-        let filename = ($gist.files | first_field)
-        let file_data = ($gist.files | get $filename)
-        let link = (format_md_link $"`($file_data.filename)`" $gist.html_url)
+    each { |gist|
+        let link = format_md_link $gist.description $gist.html_url
         $"* ($link)"
       }
     | str join "\n"
