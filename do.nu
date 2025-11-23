@@ -61,15 +61,27 @@ def format_md_repo_listing_list []: list -> string {
 
 # Generate an HTML table listing of GitHub repos (5 columns per row)
 def format_html_repo_listing_table []: list -> string {
-    where $it.archived == false and $it.fork == false
-    | sort-by name
-    | each { |repo|
-        let short_name = $repo.name | str replace --all '-playground' ''
-        $"<td><a href='($repo.html_url)'>($short_name)</a></td>"
-      }
-    | chunks 5
-    | each {|cells| $"<tr>\n($cells | str join "\n")</tr>" }
-    | str join "\n"
+    let rows = (
+        where $it.archived == false and $it.fork == false
+        | sort-by name
+        | each { |repo|
+            let short_name = $repo.name | str replace --all '-playground' ''
+            {
+                tag: td
+                content: [{
+                    tag: a
+                    attributes: {href: $repo.html_url}
+                    content: [$short_name]
+                }]
+            }
+          }
+        | chunks 5
+        | each {|cells|
+            {tag: tr content: $cells}
+          }
+    )
+
+    {tag: table content: $rows} | to xml --indent 4
 }
 
 # Format a Markdown listing of GitHub gists

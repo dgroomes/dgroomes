@@ -9,131 +9,360 @@ It is generated from Nushell and Python. For details, see the [project notes](ht
 Below is my personal fleet of [repositories](https://github.com/dgroomes?tab=repositories). It excludes *archived* repos.
 
 <table>
-<tr>
-<td><a href='https://github.com/dgroomes/advent-of-code-2024'>advent-of-code-2024</a></td>
-<td><a href='https://github.com/dgroomes/algolia-playground'>algolia</a></td>
-<td><a href='https://github.com/dgroomes/antlr-playground'>antlr</a></td>
-<td><a href='https://github.com/dgroomes/arrow-playground'>arrow</a></td>
-<td><a href='https://github.com/dgroomes/aws-playground'>aws</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/bash-playground'>bash</a></td>
-<td><a href='https://github.com/dgroomes/browser-extension-framework'>browser-extension-framework</a></td>
-<td><a href='https://github.com/dgroomes/bubble-tea-playground'>bubble-tea</a></td>
-<td><a href='https://github.com/dgroomes/c-playground'>c</a></td>
-<td><a href='https://github.com/dgroomes/calcite-playground'>calcite</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/cobol-playground'>cobol</a></td>
-<td><a href='https://github.com/dgroomes/config-playground'>config</a></td>
-<td><a href='https://github.com/dgroomes/cypher-playground'>cypher</a></td>
-<td><a href='https://github.com/dgroomes/deno-playground'>deno</a></td>
-<td><a href='https://github.com/dgroomes/dev-containers-playground'>dev-containers</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/dgroomes'>dgroomes</a></td>
-<td><a href='https://github.com/dgroomes/docker-playground'>docker</a></td>
-<td><a href='https://github.com/dgroomes/docker-shell-example'>docker-shell-example</a></td>
-<td><a href='https://github.com/dgroomes/elastic-playground'>elastic</a></td>
-<td><a href='https://github.com/dgroomes/electron-playground'>electron</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/flyway-playground'>flyway</a></td>
-<td><a href='https://github.com/dgroomes/git-playground'>git</a></td>
-<td><a href='https://github.com/dgroomes/go-playground'>go</a></td>
-<td><a href='https://github.com/dgroomes/gradle-playground'>gradle</a></td>
-<td><a href='https://github.com/dgroomes/graphiql-playground'>graphiql</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/graphql-java-playground'>graphql-java</a></td>
-<td><a href='https://github.com/dgroomes/grpc-playground'>grpc</a></td>
-<td><a href='https://github.com/dgroomes/h2-playground'>h2</a></td>
-<td><a href='https://github.com/dgroomes/hadoop-playground'>hadoop</a></td>
-<td><a href='https://github.com/dgroomes/helidon-playground'>helidon</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/hibernate-playground'>hibernate</a></td>
-<td><a href='https://github.com/dgroomes/homebrew-playground'>homebrew</a></td>
-<td><a href='https://github.com/dgroomes/http-client-server-playground'>http-client-server</a></td>
-<td><a href='https://github.com/dgroomes/http4k-playground'>http4k</a></td>
-<td><a href='https://github.com/dgroomes/iceberg-playground'>iceberg</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/intellij-playground'>intellij</a></td>
-<td><a href='https://github.com/dgroomes/intellij-plugin-playground'>intellij-plugin</a></td>
-<td><a href='https://github.com/dgroomes/jackson-playground'>jackson</a></td>
-<td><a href='https://github.com/dgroomes/java-agents-playground'>java-agents</a></td>
-<td><a href='https://github.com/dgroomes/java-algorithms-playground'>java-algorithms</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/java-class-loading-playground'>java-class-loading</a></td>
-<td><a href='https://github.com/dgroomes/java-collections-playground'>java-collections</a></td>
-<td><a href='https://github.com/dgroomes/java-columnar-query-engine'>java-columnar-query-engine</a></td>
-<td><a href='https://github.com/dgroomes/java-concurrency-playground'>java-concurrency</a></td>
-<td><a href='https://github.com/dgroomes/java-debug-playground'>java-debug</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/java-foreign-function-and-memory-api-playground'>java-foreign-function-and-memory-api</a></td>
-<td><a href='https://github.com/dgroomes/java-io-playground'>java-io</a></td>
-<td><a href='https://github.com/dgroomes/java-metaprogramming-playground'>java-metaprogramming</a></td>
-<td><a href='https://github.com/dgroomes/java-time-playground'>java-time</a></td>
-<td><a href='https://github.com/dgroomes/javascript-playground'>javascript</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/jdbc-playground'>jdbc</a></td>
-<td><a href='https://github.com/dgroomes/jdk-playground'>jdk</a></td>
-<td><a href='https://github.com/dgroomes/jest-playground'>jest</a></td>
-<td><a href='https://github.com/dgroomes/jmeter-playground'>jmeter</a></td>
-<td><a href='https://github.com/dgroomes/jooq-playground'>jooq</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/jq-playground'>jq</a></td>
-<td><a href='https://github.com/dgroomes/jshell-playground'>jshell</a></td>
-<td><a href='https://github.com/dgroomes/junit-playground'>junit</a></td>
-<td><a href='https://github.com/dgroomes/kafka-playground'>kafka</a></td>
-<td><a href='https://github.com/dgroomes/kotlin-playground'>kotlin</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/ktor-playground'>ktor</a></td>
-<td><a href='https://github.com/dgroomes/kubernetes-playground'>kubernetes</a></td>
-<td><a href='https://github.com/dgroomes/linux-playground'>linux</a></td>
-<td><a href='https://github.com/dgroomes/llm-api-playground'>llm-api</a></td>
-<td><a href='https://github.com/dgroomes/logging-playground'>logging</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/lucene-playground'>lucene</a></td>
-<td><a href='https://github.com/dgroomes/macos-playground'>macos</a></td>
-<td><a href='https://github.com/dgroomes/markdownlint-playground'>markdownlint</a></td>
-<td><a href='https://github.com/dgroomes/micrometer-playground'>micrometer</a></td>
-<td><a href='https://github.com/dgroomes/micronaut-playground'>micronaut</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/mitmproxy-playground'>mitmproxy</a></td>
-<td><a href='https://github.com/dgroomes/mongodb-playground'>mongodb</a></td>
-<td><a href='https://github.com/dgroomes/my-github-explorer'>my-github-explorer</a></td>
-<td><a href='https://github.com/dgroomes/my-software'>my-software</a></td>
-<td><a href='https://github.com/dgroomes/nextjs-playground'>nextjs</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/nushell-playground'>nushell</a></td>
-<td><a href='https://github.com/dgroomes/open-rewrite-playground'>open-rewrite</a></td>
-<td><a href='https://github.com/dgroomes/open-telemetry-playground'>open-telemetry</a></td>
-<td><a href='https://github.com/dgroomes/picocli-playground'>picocli</a></td>
-<td><a href='https://github.com/dgroomes/poetry-playground'>poetry</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/python-playground'>python</a></td>
-<td><a href='https://github.com/dgroomes/raycast-playground'>raycast</a></td>
-<td><a href='https://github.com/dgroomes/react-playground'>react</a></td>
-<td><a href='https://github.com/dgroomes/react-toolchains-playground'>react-toolchains</a></td>
-<td><a href='https://github.com/dgroomes/redis-playground'>redis</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/rocksdb-playground'>rocksdb</a></td>
-<td><a href='https://github.com/dgroomes/ruby-playground'>ruby</a></td>
-<td><a href='https://github.com/dgroomes/rust-playground'>rust</a></td>
-<td><a href='https://github.com/dgroomes/spark-playground'>spark</a></td>
-<td><a href='https://github.com/dgroomes/spock-playground'>spock</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/spring-playground'>spring</a></td>
-<td><a href='https://github.com/dgroomes/sql-playground'>sql</a></td>
-<td><a href='https://github.com/dgroomes/swift-playground'>swift</a></td>
-<td><a href='https://github.com/dgroomes/swing-playground'>swing</a></td>
-<td><a href='https://github.com/dgroomes/terminal-playground'>terminal</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/testng-playground'>testng</a></td>
-<td><a href='https://github.com/dgroomes/threejs-playground'>threejs</a></td>
-<td><a href='https://github.com/dgroomes/tomcat-playground'>tomcat</a></td>
-<td><a href='https://github.com/dgroomes/typescript-playground'>typescript</a></td>
-<td><a href='https://github.com/dgroomes/vscode-playground'>vscode</a></td></tr>
-<tr>
-<td><a href='https://github.com/dgroomes/wasm-playground'>wasm</a></td>
-<td><a href='https://github.com/dgroomes/web-playground'>web</a></td>
-<td><a href='https://github.com/dgroomes/webpack-playground'>webpack</a></td>
-<td><a href='https://github.com/dgroomes/wiremock-playground'>wiremock</a></td></tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/advent-of-code-2024">advent-of-code-2024</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/algolia-playground">algolia</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/antlr-playground">antlr</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/arrow-playground">arrow</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/aws-playground">aws</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/bash-playground">bash</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/browser-extension-framework">browser-extension-framework</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/bubble-tea-playground">bubble-tea</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/c-playground">c</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/calcite-playground">calcite</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/cobol-playground">cobol</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/config-playground">config</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/cypher-playground">cypher</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/deno-playground">deno</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/dev-containers-playground">dev-containers</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/dgroomes">dgroomes</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/docker-playground">docker</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/docker-shell-example">docker-shell-example</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/elastic-playground">elastic</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/electron-playground">electron</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/flyway-playground">flyway</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/git-playground">git</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/go-playground">go</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/gradle-playground">gradle</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/graphiql-playground">graphiql</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/graphql-java-playground">graphql-java</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/grpc-playground">grpc</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/h2-playground">h2</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/hadoop-playground">hadoop</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/helidon-playground">helidon</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/hibernate-playground">hibernate</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/homebrew-playground">homebrew</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/http-client-server-playground">http-client-server</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/http4k-playground">http4k</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/iceberg-playground">iceberg</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/intellij-playground">intellij</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/intellij-plugin-playground">intellij-plugin</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/jackson-playground">jackson</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/java-agents-playground">java-agents</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/java-algorithms-playground">java-algorithms</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/java-class-loading-playground">java-class-loading</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/java-collections-playground">java-collections</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/java-columnar-query-engine">java-columnar-query-engine</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/java-concurrency-playground">java-concurrency</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/java-debug-playground">java-debug</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/java-foreign-function-and-memory-api-playground">java-foreign-function-and-memory-api</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/java-io-playground">java-io</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/java-metaprogramming-playground">java-metaprogramming</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/java-time-playground">java-time</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/javascript-playground">javascript</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/jdbc-playground">jdbc</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/jdk-playground">jdk</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/jest-playground">jest</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/jmeter-playground">jmeter</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/jooq-playground">jooq</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/jq-playground">jq</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/jshell-playground">jshell</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/junit-playground">junit</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/kafka-playground">kafka</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/kotlin-playground">kotlin</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/ktor-playground">ktor</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/kubernetes-playground">kubernetes</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/linux-playground">linux</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/llm-api-playground">llm-api</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/logging-playground">logging</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/lucene-playground">lucene</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/macos-playground">macos</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/markdownlint-playground">markdownlint</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/micrometer-playground">micrometer</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/micronaut-playground">micronaut</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/mitmproxy-playground">mitmproxy</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/mongodb-playground">mongodb</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/my-github-explorer">my-github-explorer</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/my-software">my-software</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/nextjs-playground">nextjs</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/nushell-playground">nushell</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/open-rewrite-playground">open-rewrite</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/open-telemetry-playground">open-telemetry</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/picocli-playground">picocli</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/poetry-playground">poetry</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/python-playground">python</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/raycast-playground">raycast</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/react-playground">react</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/react-toolchains-playground">react-toolchains</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/redis-playground">redis</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/rocksdb-playground">rocksdb</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/ruby-playground">ruby</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/rust-playground">rust</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/spark-playground">spark</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/spock-playground">spock</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/spring-playground">spring</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/sql-playground">sql</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/swift-playground">swift</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/swing-playground">swing</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/terminal-playground">terminal</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/testng-playground">testng</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/threejs-playground">threejs</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/tomcat-playground">tomcat</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/typescript-playground">typescript</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/vscode-playground">vscode</a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="https://github.com/dgroomes/wasm-playground">wasm</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/web-playground">web</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/webpack-playground">webpack</a>
+        </td>
+        <td>
+            <a href="https://github.com/dgroomes/wiremock-playground">wiremock</a>
+        </td>
+    </tr>
 </table>
 
 * [advent-of-code-2024](https://github.com/dgroomes/advent-of-code-2024)

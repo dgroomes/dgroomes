@@ -8,9 +8,7 @@ It is generated from Nushell and Python. For details, see the [project notes](ht
 
 Below is my personal fleet of [repositories](https://github.com/dgroomes?tab=repositories). It excludes *archived* repos.
 
-<table>
 %REPOS_TABLE%
-</table>
 
 %REPOS_LIST%
 
