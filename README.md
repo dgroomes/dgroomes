@@ -204,16 +204,19 @@ Below is my personal fleet of [repositories](https://github.com/dgroomes?tab=rep
             <a href="https://github.com/dgroomes/jshell-playground">jshell</a>
         </td>
         <td>
+            <a href="https://github.com/dgroomes/jsx-playground">jsx</a>
+        </td>
+        <td>
             <a href="https://github.com/dgroomes/junit-playground">junit</a>
         </td>
         <td>
             <a href="https://github.com/dgroomes/kafka-playground">kafka</a>
         </td>
+    </tr>
+    <tr>
         <td>
             <a href="https://github.com/dgroomes/kotlin-playground">kotlin</a>
         </td>
-    </tr>
-    <tr>
         <td>
             <a href="https://github.com/dgroomes/ktor-playground">ktor</a>
         </td>
@@ -226,11 +229,11 @@ Below is my personal fleet of [repositories](https://github.com/dgroomes?tab=rep
         <td>
             <a href="https://github.com/dgroomes/llm-api-playground">llm-api</a>
         </td>
+    </tr>
+    <tr>
         <td>
             <a href="https://github.com/dgroomes/logging-playground">logging</a>
         </td>
-    </tr>
-    <tr>
         <td>
             <a href="https://github.com/dgroomes/lucene-playground">lucene</a>
         </td>
@@ -243,11 +246,11 @@ Below is my personal fleet of [repositories](https://github.com/dgroomes?tab=rep
         <td>
             <a href="https://github.com/dgroomes/micrometer-playground">micrometer</a>
         </td>
+    </tr>
+    <tr>
         <td>
             <a href="https://github.com/dgroomes/micronaut-playground">micronaut</a>
         </td>
-    </tr>
-    <tr>
         <td>
             <a href="https://github.com/dgroomes/mitmproxy-playground">mitmproxy</a>
         </td>
@@ -260,11 +263,11 @@ Below is my personal fleet of [repositories](https://github.com/dgroomes?tab=rep
         <td>
             <a href="https://github.com/dgroomes/my-software">my-software</a>
         </td>
+    </tr>
+    <tr>
         <td>
             <a href="https://github.com/dgroomes/nextjs-playground">nextjs</a>
         </td>
-    </tr>
-    <tr>
         <td>
             <a href="https://github.com/dgroomes/nushell-playground">nushell</a>
         </td>
@@ -277,11 +280,11 @@ Below is my personal fleet of [repositories](https://github.com/dgroomes?tab=rep
         <td>
             <a href="https://github.com/dgroomes/picocli-playground">picocli</a>
         </td>
+    </tr>
+    <tr>
         <td>
             <a href="https://github.com/dgroomes/poetry-playground">poetry</a>
         </td>
-    </tr>
-    <tr>
         <td>
             <a href="https://github.com/dgroomes/python-playground">python</a>
         </td>
@@ -294,11 +297,11 @@ Below is my personal fleet of [repositories](https://github.com/dgroomes?tab=rep
         <td>
             <a href="https://github.com/dgroomes/react-toolchains-playground">react-toolchains</a>
         </td>
+    </tr>
+    <tr>
         <td>
             <a href="https://github.com/dgroomes/redis-playground">redis</a>
         </td>
-    </tr>
-    <tr>
         <td>
             <a href="https://github.com/dgroomes/rocksdb-playground">rocksdb</a>
         </td>
@@ -311,11 +314,11 @@ Below is my personal fleet of [repositories](https://github.com/dgroomes?tab=rep
         <td>
             <a href="https://github.com/dgroomes/spark-playground">spark</a>
         </td>
+    </tr>
+    <tr>
         <td>
             <a href="https://github.com/dgroomes/spock-playground">spock</a>
         </td>
-    </tr>
-    <tr>
         <td>
             <a href="https://github.com/dgroomes/spring-playground">spring</a>
         </td>
@@ -328,11 +331,11 @@ Below is my personal fleet of [repositories](https://github.com/dgroomes?tab=rep
         <td>
             <a href="https://github.com/dgroomes/swing-playground">swing</a>
         </td>
+    </tr>
+    <tr>
         <td>
             <a href="https://github.com/dgroomes/terminal-playground">terminal</a>
         </td>
-    </tr>
-    <tr>
         <td>
             <a href="https://github.com/dgroomes/testng-playground">testng</a>
         </td>
@@ -345,11 +348,11 @@ Below is my personal fleet of [repositories](https://github.com/dgroomes?tab=rep
         <td>
             <a href="https://github.com/dgroomes/typescript-playground">typescript</a>
         </td>
+    </tr>
+    <tr>
         <td>
             <a href="https://github.com/dgroomes/vscode-playground">vscode</a>
         </td>
-    </tr>
-    <tr>
         <td>
             <a href="https://github.com/dgroomes/wasm-playground">wasm</a>
         </td>
@@ -479,6 +482,8 @@ Below is my personal fleet of [repositories](https://github.com/dgroomes?tab=rep
   * > 📚 Learning and exploring 'jq'
 * [jshell-playground](https://github.com/dgroomes/jshell-playground)
   * > 📚 Learning and exploring JShell—the official Java shell and read-eval-print loop (REPL)
+* [jsx-playground](https://github.com/dgroomes/jsx-playground)
+  * > 📚 Learning and exploring JSX
 * [junit-playground](https://github.com/dgroomes/junit-playground)
   * > 📚 Learning and exploring JUnit (https://junit.org/junit5)
 * [kafka-playground](https://github.com/dgroomes/kafka-playground)
